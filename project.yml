@@ -1,0 +1,68 @@
+# Gera Pocketport.xcodeproj: xcodegen generate  (o .xcodeproj é gerado e não vai para o git)
+name: Pocketport
+options:
+  bundleIdPrefix: app.pocketport
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  PocketportKit:
+    path: .
+targets:
+  Pocketport:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+    dependencies:
+      - package: PocketportKit
+        product: AppUI
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Pocketport
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "15.0"
+        NSHumanReadableCopyright: "© 2026 Pocketport"
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.pocketport.items
+            UTTypeDescription: Pocketport items
+            UTTypeConformsTo: [public.data]
+    entitlements:
+      path: App/Pocketport.entitlements
+      properties:
+        com.apple.security.cs.disable-library-validation: true
+    postBuildScripts:
+      # Biblioteca USB (kalam.dylib + libusb, do OpenMTP; Go/MIT + LGPL) em Contents/Resources/bin/arm64.
+      - name: Copy kalam
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          DEST="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/bin/arm64"
+          mkdir -p "$DEST"
+          cp -f "$SRCROOT"/Vendor/kalam/arm64/*.dylib "$DEST/"
+    settings:
+      base:
+        PRODUCT_NAME: Pocketport
+        PRODUCT_BUNDLE_IDENTIFIER: app.pocketport.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "6.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        # Sem conta de desenvolvedor: assinatura ad-hoc ("Sign to Run Locally"), como Shellport e Keyport.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        # O script de cópia grava dentro do .app; o sandbox de scripts bloquearia.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        DEAD_CODE_STRIPPING: YES
+        # A kalam só existe em arm64 aqui (cópia tirada do OpenMTP.app instalado).
+        ARCHS: arm64
+schemes:
+  Pocketport:
+    build:
+      targets:
+        Pocketport: all
+    run:
+      config: Debug
