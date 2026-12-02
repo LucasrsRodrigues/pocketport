@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/LucasrsRodrigues/pocketport/releases/latest"><b>Baixar o .dmg</b></a> ·
   macOS 15 ou mais novo · Apple silicon · GPL-3.0
 </p>
 
@@ -39,6 +40,31 @@ O **Pocketport** passa arquivos entre o Mac e um celular Android ou um Kindle pe
 | Mostrar arquivos ocultos | ⇧⌘. |
 | Ejetar | ⌘E |
 | Cancelar cópia | ⌘. |
+
+## Instalação
+
+1. Baixe o `Pocketport-<versão>.dmg` na página de [Releases](https://github.com/LucasrsRodrigues/pocketport/releases/latest).
+2. Abra o `.dmg` e arraste o **Pocketport** para **Aplicativos**.
+3. Na primeira vez, o macOS bloqueia a abertura (veja abaixo).
+
+### Por que o macOS avisa na primeira vez
+
+O Pocketport ainda não é assinado com um certificado Developer ID nem notarizado pela Apple (isso exige a conta paga do Apple Developer Program). O app é assinado localmente (“ad-hoc”), então o Gatekeeper mostra que não consegue verificá-lo. Para liberar:
+
+1. Abra o Pocketport uma vez e feche o aviso.
+2. Vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o aviso sobre o Pocketport e clique em **Abrir Mesmo Assim**.
+
+Ou, pelo Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Pocketport.app
+```
+
+Confira o arquivo baixado com o `.sha256` publicado junto:
+
+```bash
+shasum -a 256 -c Pocketport-1.0.0.dmg.sha256
+```
 
 ## Antes de usar
 
